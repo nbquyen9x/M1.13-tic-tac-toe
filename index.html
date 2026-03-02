@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+</head>
+<body>
+<h3>Caro Game</h3>
+<p id="caro"></p>
+<input type="button" value="Đánh" onclick="danhCo()">
+
+<script>
+  let b = document.getElementById("caro");
+  let board = [];
+  let data = "";
+  let nguoiChoi = "X";
+
+  for (let i = 0; i < 5; i++) {
+    board[i] = [".", ".", ".", ".", "."];
+  }
+
+  function inBanCo() {
+    data = "";
+    for (let i = 0; i < 5; i++) {
+      for (let j = 0; j < 5; j++) {
+        data += board[i][j] + "&nbsp;&nbsp;&nbsp;&nbsp;";
+      }
+      data += "<br>";
+    }
+    b.innerHTML = data;
+  }
+  inBanCo();
+
+  function danhCo() {
+    let x = +prompt("Nhập hàng (0-4):");
+    let y = +prompt("Nhập cột (0-4):");
+
+    if (board[x][y] == ".") {
+      board[x][y] = nguoiChoi;
+      inBanCo();
+
+      for (let i = 0; i < 5; i++) {
+        for (let j = 0; j < 5; j++) {
+          if (board[i][j] != ".") {
+
+            if ((board[i][j] == board[i][j+1] && board[i][j] == board[i][j+2]) ||
+                    (board[i+1] && board[i+2] && board[i][j] == board[i+1][j] && board[i][j] == board[i+2][j]) ||
+                    (board[i+1] && board[i+2] && board[i][j] == board[i+1][j+1] && board[i][j] == board[i+2][j+2]) ||
+                    (board[i+1] && board[i+2] && board[i][j] == board[i+1][j-1] && board[i][j] == board[i+2][j-2])) {
+              alert(board[i][j] + " thắng!");
+            }
+          }
+        }
+      }
+
+      if (nguoiChoi == "X") nguoiChoi = "O";
+      else nguoiChoi = "X";
+    } else {
+      alert("Ô này đánh rồi!");
+    }
+  }
+</script>
+</body>
+</html>
